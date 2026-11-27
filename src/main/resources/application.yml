@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: brainbop
+
+  config:
+    # Reads DB_* values from the .env file in the project root (if present)
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3307}/${DB_NAME:brainbop}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:brainbop_user}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema, Hibernate only validates it
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Used in later weeks
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-minutes: 60
+  ai:
+    provider: anthropic
+    api-key: ${AI_API_KEY:}
+    timeout-seconds: 30
