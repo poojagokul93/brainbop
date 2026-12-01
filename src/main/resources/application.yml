@@ -3,7 +3,7 @@ spring:
     name: brainbop
 
   config:
-    # Reads DB_* values from the .env file in the project root (if present)
+    # Reads values from the .env file in the project root (if present)
     import: optional:file:.env[.properties]
 
   datasource:
@@ -28,7 +28,7 @@ spring:
     locations: classpath:db/migration
 
 server:
-  port: 8080
+  port: 8081
 
 management:
   endpoints:
@@ -36,11 +36,13 @@ management:
       exposure:
         include: health,info
 
-# Used in later weeks
 app:
   jwt:
-    secret: ${JWT_SECRET:}
+    secret: ${JWT_SECRET:}          # must be at least 32 characters
     expiration-minutes: 60
+  admin:                            # optional: creates the first ADMIN user at startup
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
   ai:
     provider: anthropic
     api-key: ${AI_API_KEY:}
